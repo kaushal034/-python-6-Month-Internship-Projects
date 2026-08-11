@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "CRM API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/auth/signup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"sales1\",\"email\":\"sales@example.com\",\"password\":\"Pass12345\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"sales@example.com\",\"password\":\"Pass12345\"}"
+        }
+      }
+    },
+    {
+      "name": "Customers",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/customers"
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dashboard"
+      }
+    }
+  ]
+}

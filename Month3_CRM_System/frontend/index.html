@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CRM Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light"><div class="container py-4"><h1>CRM Dashboard</h1>
+<p>Connect this page to the Flask REST API at <code>http://127.0.0.1:5001</code>.</p>
+<div class="alert alert-info">API features: authentication, customers CRUD, leads CRUD/filtering, interactions and dashboard statistics.</div>
+<div id="stats" class="row g-3"></div></div>
+<script>
+const token=localStorage.getItem("crm_token");
+async function load(){if(!token)return; const r=await fetch("http://127.0.0.1:5001/api/dashboard",{headers:{Authorization:"Bearer "+token}}); const d=await r.json();
+document.getElementById("stats").innerHTML=`<div class="col-md-4"><div class="card p-3">Customers: <b>${d.total_customers}</b></div></div><div class="col-md-4"><div class="card p-3">Leads: <b>${d.total_leads}</b></div></div>`}
+load();
+</script></body></html>
